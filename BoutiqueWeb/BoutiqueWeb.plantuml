@@ -1,0 +1,47 @@
+
+@startuml BoutiqueWeb
+
+class Client {
+  Id: int
+  Nom: string
+  Prenom: string
+  Adresse: string
+  IsNameValid()
+}
+
+
+class Commande {
+  Id: int
+  Quantite: int
+  Client: Client
+  Produit: Produit
+  Date: string
+  Commande()
+  GetPrix()
+  GetNbCommandes()
+  GetNbClients()
+  GetTotal()
+  GetDerniereCommande()
+  GroupCommandesByDate()
+  GetCommandesFiltrees()
+}
+
+enum TypeProduit {
+  Mobilier
+  Bureautique
+  Electronique
+}
+
+class Produit {
+  Id: int
+  Nom: string
+  Prix: decimal
+  Type: string
+  GetProduits()
+  GetProduitsParType()
+}
+
+Commande "*" -- "1" Produit : "Contient"
+Commande "*" -- "1" Client : "Appartient à"
+
+@enduml
